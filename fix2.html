@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Góc Học Tập Cá Nhân</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap');
+
+:root {
+  --accent: #00ffff;
+  --accent2: #ff00ff;
+  --bg1: #000;
+  --card-bg: rgba(255,255,255,0.08);
+  --text-main: #fff;
+  --text-sub: rgba(255,255,255,0.8);
+}
+
+* {margin:0;padding:0;box-sizing:border-box;}
+
+body {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  color: var(--text-main);
+  background: radial-gradient(circle at 20% 20%, #0a0a0a, #000 80%);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  animation: bgMove 12s ease-in-out infinite alternate;
+}
+@keyframes bgMove {
+  0% {background: radial-gradient(circle at 20% 20%, #0a0a0a, #000);}
+  50% {background: radial-gradient(circle at 80% 80%, #111, #000);}
+  100% {background: radial-gradient(circle at 50% 30%, #0b0b0b, #000);}
+}
+
+/* Floating lights */
+body::before, body::after {
+  content: "";
+  position: absolute;
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(0,255,255,0.15) 0%, transparent 70%);
+  filter: blur(120px);
+  animation: floatLight 10s ease-in-out infinite alternate;
+}
+body::after {
+  background: radial-gradient(circle, rgba(255,0,255,0.15) 0%, transparent 70%);
+  animation-delay: 5s;
+  right: 0; bottom: 0;
+}
+@keyframes floatLight {
+  0% {transform: translate(-50px,-50px) scale(1);}
+  100% {transform: translate(80px,80px) scale(1.2);}
+}
+
+/* HEADER */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 80px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 30px;
+  background: rgba(0,0,0,0.6);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+}
+
+.logo-area {display:flex;align-items:center;gap:10px;}
+.logo {
+  width:50px;height:50px;border-radius:50%;
+  background: linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#000;font-weight:800;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 25px var(--accent2);
+}
+.title {font-weight:700;font-size:1.3rem;letter-spacing:1px;}
+
+/* NAV */
+nav {display:flex;gap:10px;}
+nav button {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.25);
+  color: var(--text-sub);
+  padding: 8px 14px;
+  border-radius: 30px;
+  font-weight:600;
+  cursor:pointer;
+  transition: all .3s ease;
+}
+nav button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-shadow:0 0 6px var(--accent);
+}
+nav button.active {
+  background: linear-gradient(90deg,var(--accent),var(--accent2));
+  border:none;
+  color:#000;
+  box-shadow:0 0 20px var(--accent);
+}
+
+/* MAIN */
+main {
+  padding: 120px 20px 60px;
+  max-width: 1200px;
+  margin:auto;
+  position:relative;
+  z-index:2;
+}
+
+.panel {
+  opacity:0;
+  transform:translateY(10px);
+  transition:all 0.6s ease;
+}
+.panel.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* GRID – Modern floating layout */
+.grid {
+  display:grid;
+  gap:30px;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  margin-top:50px;
+}
+
+/* CARD */
+.card {
+  position:relative;
+  border-radius:20px;
+  padding:24px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter:blur(12px);
+  overflow:hidden;
+  box-shadow:0 0 25px rgba(0,0,0,0.5);
+  transition: all .4s ease;
+  cursor:pointer;
+}
+.card::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  opacity:0;
+  transition:0.4s;
+}
+.card:hover::before {opacity:0.15;}
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow:0 0 35px rgba(0,255,255,0.2);
+}
+.card h3 {
+  position:relative;
+  z-index:2;
+  font-size:1.3rem;
+  color:var(--accent);
+}
+.card p {
+  position:relative;
+  z-index:2;
+  margin-top:8px;
+  color:var(--text-sub);
+  line-height:1.6;
+}
+.card button {
+  position:relative;
+  z-index:2;
+  margin-top:14px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  border:none;
+  color:#000;
+  font-weight:700;
+  padding:8px 14px;
+  border-radius:30px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.card button:hover {transform:scale(1.05);opacity:0.9;}
+
+/* CONTENT AREA */
+#contentArea {
+  background: rgba(255,255,255,0.05);
+  border-radius:16px;
+  padding:20px;
+  backdrop-filter: blur(10px);
+  box-shadow:0 0 30px rgba(0,255,255,0.15);
+  min-height:480px;
+}
+
+.backBtn {
+  background: rgba(255,255,255,0.1);
+  border:none;
+  color: var(--text-sub);
+  border-radius:30px;
+  padding:8px 16px;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s;
+}
+.backBtn:hover {
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  color:#000;
+}
+
+/* FOOTER */
+footer {
+  text-align:center;
+  padding:30px 0;
+  color:rgba(255,255,255,0.7);
+  font-size:0.95rem;
+  border-top:1px solid rgba(255,255,255,0.08);
+  backdrop-filter:blur(10px);
+}
+
+/* RESPONSIVE */
+@media(max-width:720px){
+  header{flex-direction:column;height:auto;gap:8px;padding-bottom:10px;}
+  nav{flex-wrap:wrap;justify-content:center;}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo-area">
+    <div class="logo">11</div>
+    <div class="title">Góc Học Tập Cá Nhân</div>
+  </div>
+  <nav>
+    <button id="homeBtn" class="active">Trang chủ</button>
+    <button data-file="toan11.html">Toán</button>
+    <button data-file="ly11.html">Lý</button>
+    <button data-file="hoa11.html">Hóa</button>
+    <button data-file="van11.html">Văn</button>
+    <button data-file="tienganh11.html">Anh</button>
+    <button data-file="trochoi.html">Trò chơi</button>
+  </nav>
+</header>
+
+<main>
+  <div id="contentArea">
+    <div id="homePanel" class="panel show">
+      <div style="text-align:center;margin:40px 0;">
+        <h1 style="font-size:2rem;color:var(--accent2);text-shadow:0 0 10px var(--accent);">
+          🚀 Góc Học Tập Cá Nhân – Không gian sáng tạo của bạn
+        </h1>
+        <p style="margin-top:10px;color:var(--text-sub);font-size:1.1rem;">
+          Học thông minh – Hiểu sâu – Ghi nhớ lâu.  
+          Chọn môn học bên dưới để khám phá kiến thức theo phong cách của bạn!
+        </p>
+      </div>
+
+      <div class="grid">
+        <div class="card" data-file="toan11.html"><h3>📘 Toán 11</h3><p>Công thức, lý thuyết và bài tập trọng tâm.</p><button>Mở</button></div>
+        <div class="card" data-file="ly11.html"><h3>⚡ Vật Lý 11</h3><p>Dao động, sóng, điện xoay chiều và ứng dụng thực tế.</p><button>Mở</button></div>
+        <div class="card" data-file="hoa11.html"><h3>🧪 Hóa Học 11</h3><p>Phản ứng hữu cơ, oxi hóa – khử, bài tập vận dụng.</p><button>Mở</button></div>
+        <div class="card" data-file="van11.html"><h3>📗 Ngữ Văn 11</h3><p>Phân tích, cảm nhận và nghị luận xã hội sâu sắc.</p><button>Mở</button></div>
+        <div class="card" data-file="tienganh11.html"><h3>📙 Tiếng Anh 11</h3><p>Từ vựng, ngữ pháp và luyện kỹ năng giao tiếp.</p><button>Mở</button></div>
+        <div class="card" data-file="trochoi.html"><h3>🎮 Trò chơi học tập</h3><p>Vừa học vừa chơi – thử thách trí tuệ cùng bạn bè!</p><button>Mở</button></div>
+      </div>
+    </div>
+    <div id="subjectPanel" class="panel"></div>
+  </div>
+</main>
+
+<footer>© 2025 Góc học tập cá nhân | Thiết kế bởi Nguyễn Thiện Nhân</footer>
+
+<script>
+const homeBtn=document.getElementById("homeBtn");
+const subjectPanel=document.getElementById("subjectPanel");
+const homePanel=document.getElementById("homePanel");
+const navBtns=document.querySelectorAll("nav button[data-file]");
+const cards=document.querySelectorAll(".card");
+
+function setActive(file){
+  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+  if(!file) homeBtn.classList.add("active");
+  else document.querySelector(`nav button[data-file='${file}']`).classList.add("active");
+}
+
+function showHome(){
+  subjectPanel.classList.remove("show");
+  setTimeout(()=>{subjectPanel.innerHTML="";homePanel.classList.add("show");},300);
+  setActive(null);
+}
+
+async function openSubject(file){
+  setActive(file);
+  homePanel.classList.remove("show");
+  subjectPanel.innerHTML="<div style='padding:16px;color:#ccc'>Đang tải nội dung...</div>";
+  try{
+    const res=await fetch(file,{cache:"no-store"});
+    if(!res.ok)throw new Error();
+    const html=await res.text();
+    const bodyStart=html.indexOf("<body");
+    let content=html;
+    if(bodyStart!==-1){
+      const open=html.indexOf(">",bodyStart);
+      const close=html.lastIndexOf("</body>");
+      if(open!==-1&&close!==-1)content=html.slice(open+1,close);
+    }
+    subjectPanel.innerHTML=`
+      <button class='backBtn' id='backBtn'>⬅ Quay lại</button>
+      <button class='backBtn' onclick='window.open("${file}")'>🔗 Mở tab mới</button>
+      <div id='contentLoad' style='opacity:0;transition:opacity 0.6s ease;margin-top:12px;'>${content}</div>`;
+    const c=document.getElementById("contentLoad");
+    requestAnimationFrame(()=>c.style.opacity=1);
+    subjectPanel.classList.add("show");
+    document.getElementById("backBtn").onclick=showHome;
+  }catch{
+    subjectPanel.innerHTML=`
+      <button class='backBtn' id='backBtn'>⬅ Quay lại</button>
+      <div style='margin-top:12px;opacity:0;transition:opacity 0.6s ease;' id='frameWrap'>
+        <iframe src='${file}' style='width:100%;height:700px;border:none;border-radius:12px;'></iframe>
+      </div>`;
+    const f=document.getElementById("frameWrap");
+    requestAnimationFrame(()=>f.style.opacity=1);
+    subjectPanel.classList.add("show");
+    document.getElementById("backBtn").onclick=showHome;
+  }
+}
+
+cards.forEach(c=>c.onclick=()=>openSubject(c.dataset.file));
+navBtns.forEach(b=>b.onclick=()=>openSubject(b.dataset.file));
+homeBtn.onclick=showHome;
+</script>
+</body>
+</html>
